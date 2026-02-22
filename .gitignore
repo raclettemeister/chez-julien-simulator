@@ -7,6 +7,9 @@ test-current/
 test-diffs/
 test-screenshots/
 test-screenshots-puppeteer/
+playwright-report/
+playtest-reports/
+test-results/
 
 # Logs
 npm-debug.log*
@@ -20,7 +23,8 @@ desktop.ini
 # Editor
 .vscode/
 .idea/
-.cursor/
+.cursor/*
+!.cursor/mcp.json
 *.swp
 *.swo
 *~

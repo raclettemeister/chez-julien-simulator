@@ -7,7 +7,11 @@
     "doc": "docs"
   },
   "scripts": {
-    "test": "node test-gallery.js",
+    "test": "playwright test",
+    "test:ui": "playwright test --ui",
+    "test:smoke": "playwright test tests/smoke.spec.js",
+    "test:gameplay": "playwright test tests/gameplay.spec.js",
+    "test:ui-spec": "playwright test tests/ui.spec.js",
     "test:gallery": "node test-gallery.js",
     "test:puppeteer": "node test-gallery-puppeteer.js",
     "test:open": "start test-screenshots",
@@ -15,7 +19,11 @@
     "test:visual:update": "node test-visual-regression.js update",
     "test:visual:report": "start VISUAL_REGRESSION_REPORT.md",
     "test:visual:diffs": "start test-diffs",
-    "test:all": "node test-gallery.js && node test-gallery-puppeteer.js && node test-visual-regression.js"
+    "test:headed": "playwright test --headed",
+    "test:report": "playwright show-report",
+    "serve": "npx serve . -p 3000 -s",
+    "playtest": "node tests/playtest/run-playtest.js",
+    "playtest:report": "node tests/playtest/report-aggregator.js --open"
   },
   "repository": {
     "type": "git",
@@ -33,6 +41,7 @@
     "@playwright/test": "^1.58.2",
     "pixelmatch": "^7.1.0",
     "pngjs": "^7.0.0",
-    "puppeteer": "^24.37.3"
+    "puppeteer": "^24.37.3",
+    "serve": "^14.2.5"
   }
 }
