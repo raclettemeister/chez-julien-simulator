@@ -3,112 +3,229 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sweden Odyssey — Une Histoire Vraie</title>
+    <title>Soleil de Minuit — Une Épopée Scoute</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <div id="game-container">
+
+    <!-- ═══════════════════════════════════════════════ -->
+    <!--                  SPLASH SCREEN                  -->
+    <!-- ═══════════════════════════════════════════════ -->
+    <div id="splash-screen">
+        <div class="splash-bg"></div>
+        <div class="splash-vignette"></div>
+        <div class="splash-content">
+            <div class="splash-emblem">⚜</div>
+            <h1 class="splash-title">SOLEIL DE MINUIT</h1>
+            <div class="splash-divider">
+                <span class="divider-line"></span>
+                <span class="divider-icon">✦</span>
+                <span class="divider-line"></span>
+            </div>
+            <p class="splash-subtitle">Une Épopée Scoute · Suède · Été 2011</p>
+            <p class="splash-tagline">16 scouts · 14 jours · 750 kilomètres</p>
+            <button id="splash-start" class="splash-btn">
+                <span class="btn-ornament">⚑</span>
+                Commencer l'Aventure
+                <span class="btn-ornament">⚑</span>
+            </button>
+            <p class="splash-note">Basé sur une expédition scout réelle · Adapté de l'Oregon Trail</p>
+        </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════ -->
+    <!--              PHASE TRANSITION OVERLAY           -->
+    <!-- ═══════════════════════════════════════════════ -->
+    <div id="transition-overlay"></div>
+
+    <!-- ═══════════════════════════════════════════════ -->
+    <!--                   MAIN GAME                     -->
+    <!-- ═══════════════════════════════════════════════ -->
+    <div id="game-container" class="hidden">
+
+        <!-- Full-screen canvas (scene backdrop) -->
         <canvas id="game-canvas"></canvas>
-        
-        <!-- HUD Overlay -->
-        <div id="hud">
-            <div class="hud-top">
-                <div class="hud-tabs">
-                    <button class="tab-btn" data-tab="map">CARTE</button>
-                    <button class="tab-btn" data-tab="journal">JOURNAL</button>
-                    <button class="tab-btn" data-tab="status">ÉQUIPE</button>
-                    <button class="tab-btn" data-tab="inventory">INVENTAIRE</button>
+
+        <!-- ─── TOP HUD BAR ─── -->
+        <div id="hud-top">
+
+            <!-- Left: Conditions + Provisions + Groupe -->
+            <div id="hud-left" class="hud-panel">
+                <div class="hud-block">
+                    <div class="hud-block-title">CONDITIONS</div>
+                    <div class="hud-row">
+                        <span class="hud-key">Météo</span>
+                        <span class="hud-val" id="stat-weather">Clair ☀</span>
+                    </div>
+                    <div class="hud-row">
+                        <span class="hud-key">Santé</span>
+                        <span class="hud-val health-status" id="stat-health">Bonne</span>
+                    </div>
+                    <div class="hud-row">
+                        <span class="hud-key">Allure</span>
+                        <span class="hud-val" id="stat-pace">Normale</span>
+                    </div>
+                    <div class="hud-row">
+                        <span class="hud-key">Rations</span>
+                        <span class="hud-val" id="stat-rations">Normales</span>
+                    </div>
                 </div>
-                <div class="day-display">
-                    <span id="day-info">Jour 1 / 14 — Matin</span>
-                    <span id="location-info">Stockholm</span>
+                <div class="hud-sep"></div>
+                <div class="hud-block">
+                    <div class="hud-block-title">PROVISIONS</div>
+                    <div class="hud-row">
+                        <span class="hud-key">🥩</span>
+                        <span class="hud-val" id="stat-food">500 kg</span>
+                    </div>
+                    <div class="hud-row">
+                        <span class="hud-key">💰</span>
+                        <span class="hud-val" id="stat-money">450 SEK</span>
+                    </div>
+                    <div class="hud-row">
+                        <span class="hud-key">👥</span>
+                        <span class="hud-val scouts-count" id="stat-scouts">16 scouts</span>
+                    </div>
+                    <div class="hud-row">
+                        <span class="hud-key">📍</span>
+                        <span class="hud-val" id="stat-distance">45 km</span>
+                    </div>
                 </div>
             </div>
-            
-            <div class="hud-stats">
-                <div class="stat-section">
-                    <div class="stat-header">CONDITIONS</div>
-                    <div class="stat-item">
-                        <span class="stat-label">Météo:</span>
-                        <span class="stat-value" id="stat-weather">Clair</span>
-                    </div>
-                    <div class="stat-item">
-                        <span class="stat-label">Santé:</span>
-                        <span class="stat-value health-status" id="stat-health">Bonne</span>
-                    </div>
-                    <div class="stat-item">
-                        <span class="stat-label">Allure:</span>
-                        <span class="stat-value" id="stat-pace">Normale</span>
-                    </div>
-                    <div class="stat-item">
-                        <span class="stat-label">Rations:</span>
-                        <span class="stat-value" id="stat-rations">Normales</span>
-                    </div>
+
+            <!-- Center: Tab navigation -->
+            <div id="hud-tabs">
+                <button class="tab-btn" data-tab="map">🗺 CARTE</button>
+                <button class="tab-btn" data-tab="journal">📖 JOURNAL</button>
+                <button class="tab-btn" data-tab="album">📸 ALBUM</button>
+                <button class="tab-btn" data-tab="status">👥 ÉQUIPE</button>
+                <button class="tab-btn" data-tab="inventory">🎒 SACS</button>
+            </div>
+
+            <!-- Right: Day / Phase / Location -->
+            <div id="hud-right" class="hud-panel hud-day-panel">
+                <div class="day-label">JOUR</div>
+                <div class="day-number" id="day-info">1 <span class="day-total">/ 14</span></div>
+                <div class="day-location" id="location-info">Stockholm</div>
+                <div class="day-phase-bar">
+                    <div class="phase-pip" id="pip-morning" title="Matin">☀</div>
+                    <div class="phase-pip" id="pip-afternoon" title="Après-midi">🥾</div>
+                    <div class="phase-pip" id="pip-camp" title="Camp">🔥</div>
                 </div>
-                
-                <div class="stat-divider"></div>
-                
-                <div class="stat-section">
-                    <div class="stat-header">PROVISIONS</div>
-                    <div class="stat-item">
-                        <span class="stat-label">Nourriture:</span>
-                        <span class="stat-value" id="stat-food">500 kg</span>
-                    </div>
-                    <div class="stat-item">
-                        <span class="stat-label">Argent:</span>
-                        <span class="stat-value" id="stat-money">450 SEK</span>
-                    </div>
-                </div>
-                
-                <div class="stat-divider"></div>
-                
-                <div class="stat-section">
-                    <div class="stat-header">GROUPE</div>
-                    <div class="stat-item">
-                        <span class="stat-label">Scouts:</span>
-                        <span class="stat-value scouts-count" id="stat-scouts">20</span>
-                    </div>
-                    <div class="stat-item">
-                        <span class="stat-label">Prochain:</span>
-                        <span class="stat-value" id="stat-distance">45 km</span>
-                    </div>
-                </div>
+                <div class="day-phase-name" id="phase-info">Matin</div>
             </div>
         </div>
 
-        <!-- Text/Choice Box -->
+        <!-- ─── DIALOGUE / TEXT BOX (Bottom cinematic bar) ─── -->
         <div id="text-box" class="hidden">
-            <div id="text-content"></div>
-            <div id="choice-buttons"></div>
-            <div id="continue-prompt" class="hidden">
-                <button id="continue-btn">Continuer</button>
+            <!-- Optional photo card (left) -->
+            <div id="text-photo" class="text-photo hidden">
+                <div class="photo-polaroid">
+                    <img id="text-photo-img" src="" alt="">
+                    <div class="photo-caption" id="text-photo-caption"></div>
+                </div>
             </div>
+
+            <!-- Main text area -->
+            <div id="text-main">
+                <div id="text-speaker" class="text-speaker hidden"></div>
+                <div id="text-content" class="text-content"></div>
+                <div id="choice-buttons" class="choice-buttons"></div>
+                <div id="continue-prompt" class="hidden">
+                    <button id="continue-btn" class="continue-btn">Continuer ▶</button>
+                </div>
+            </div>
+
+            <!-- Skip typing button -->
+            <button id="skip-typing" class="skip-btn hidden">▶▶ Passer</button>
         </div>
 
-        <!-- Tab Overlays -->
+        <!-- ─── TAB OVERLAY (Map / Journal / Status / Inventory) ─── -->
         <div id="tab-overlay" class="hidden">
-            <div class="tab-content">
-                <button class="close-tab">✕</button>
+            <div class="tab-panel">
+                <button class="close-tab">✕ Fermer</button>
                 <div id="tab-inner"></div>
             </div>
         </div>
 
-        <!-- Minigame Container -->
+        <!-- ─── TRAVEL STATUS OVERLAY (shown during day walk) ─── -->
+        <div id="travel-overlay" class="hidden">
+            <div class="travel-stat" id="tv-weather"></div>
+            <div class="travel-divider">·</div>
+            <div class="travel-stat" id="tv-km"></div>
+            <div class="travel-divider">·</div>
+            <div class="travel-stat" id="tv-food"></div>
+            <div id="tv-atmosphere" style="margin-top:10px; font-style:italic; color:#a88a5a; font-size:0.85em; max-width:280px; line-height:1.5;"></div>
+            <div id="tv-phase-indicator" style="margin-top:8px; font-family:'Cinzel',serif; font-size:9px; letter-spacing:0.2em; color:#6a5a3a;"></div>
+            <button id="tv-skip" style="
+                margin-top:14px;
+                background:transparent;
+                border:1px solid #6a5a3a;
+                color:#8a7a5a;
+                font-family:'Cinzel',serif;
+                font-size:9px;
+                letter-spacing:0.18em;
+                padding:5px 14px;
+                border-radius:2px;
+                cursor:pointer;
+                transition:color 0.2s, border-color 0.2s;
+            " onmouseover="this.style.color='#C8A84B';this.style.borderColor='#C8A84B';"
+               onmouseout="this.style.color='#8a7a5a';this.style.borderColor='#6a5a3a';">
+                PASSER →
+            </button>
+        </div>
+
+        <!-- ─── EVENT BANNER (slides in before event dialogue) ─── -->
+        <div id="event-banner" class="hidden">
+            <span class="event-banner-icon" id="event-banner-icon">⚡</span>
+            <span class="event-banner-text" id="event-banner-text">Événement !</span>
+        </div>
+
+        <!-- ─── LIVE EVENT LOG (right sidebar, PC only) ─── -->
+        <div id="event-log">
+            <div class="event-log-header">
+                <span class="event-log-title">JOURNAL DU JOUR</span>
+                <button id="event-log-toggle" class="event-log-toggle" title="Réduire">◀</button>
+            </div>
+            <div id="event-log-entries"></div>
+        </div>
+
+        <!-- ─── MINIGAME CONTAINER ─── -->
         <div id="minigame-container" class="hidden"></div>
 
-        <!-- CRT Filter Toggle -->
-        <button id="crt-toggle" class="crt-toggle">CRT</button>
-    </div>
+    </div><!-- end #game-container -->
 
+    <!-- ═══════════════════════════════════════════════ -->
+    <!--                   SCRIPTS                       -->
+    <!-- ═══════════════════════════════════════════════ -->
     <script src="js/pixelart.js"></script>
+    <script src="js/audio.js"></script>
+    <script src="js/photos.js"></script>
     <script src="js/game.js"></script>
     <script src="js/scenes.js"></script>
     <script src="js/events.js"></script>
     <script src="js/ui.js"></script>
     <script>
-        // Initialize game when page loads
-        window.addEventListener('DOMContentLoaded', () => {
-            Game.init();
+        // ── Splash → Game transition ──
+        document.getElementById('splash-start').addEventListener('click', () => {
+            const splash  = document.getElementById('splash-screen');
+            const overlay = document.getElementById('transition-overlay');
+            const game    = document.getElementById('game-container');
+
+            overlay.classList.add('fading-in');
+            setTimeout(() => {
+                splash.style.display = 'none';
+                game.classList.remove('hidden');
+                overlay.classList.remove('fading-in');
+                overlay.classList.add('fading-out');
+                setTimeout(() => {
+                    overlay.classList.remove('fading-out');
+                    Game.init();
+                    Audio.start('morning');
+                }, 700);
+            }, 700);
         });
     </script>
 </body>

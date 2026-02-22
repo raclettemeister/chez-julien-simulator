@@ -20,9 +20,60 @@ desktop.ini
 # Editor
 .vscode/
 .idea/
+.cursor/
 *.swp
 *.swo
 *~
 
-# Baseline images - DO COMMIT THESE
-# test-baselines/  (intentionally NOT ignored - these are reference images)
+# Test scripts
+test-*.js
+test-game-diagnostic.js
+test-game-playthrough.js
+
+# Test / demo HTML files (not part of the game)
+test-*.html
+gallery-test.html
+gallery-auto-test.html
+pixel-art-gallery-test.html
+pixel-art-gallery.html
+backpack-demo.html
+sweden_trip.html
+test-manual-load.html
+
+# Test baselines and screenshots
+test-baselines/
+game-playthrough-screenshots/
+
+# Scripts not needed in repo
+rename-photos.ps1
+
+# Autonomous AI session documentation artifacts
+AUTONOMOUS_*.md
+TESTING_*.md
+BACKPACK_SYSTEM.md
+BROWSER_TESTING_LIMITATIONS.md
+BUGFIXES.md
+COMPLETE_TESTING_INFRASTRUCTURE.md
+ENHANCEMENTS_QUICK_GUIDE.md
+GALLERY_TEST_RESULTS.md
+GAME_PLAYTHROUGH_REPORT.md
+MCP_BROWSER_SETUP.md
+MCP_QUICK_START.md
+OREGON_TRAIL_MECHANICS.md
+PHOTO_CATALOG.md
+PHOTO_CATALOG_COMPLETE.md
+PHOTO_CLASSIFICATION_SUMMARY.md
+PHOTO_REFERENCE_GUIDE.md
+PIXEL_ART_ENHANCEMENT_ANALYSIS.md
+PIXEL_ART_ENHANCEMENTS_COMPLETE.md
+PIXEL_ART_GALLERY.md
+PUPPETEER_SETUP.md
+PUPPETEER_TEST_REPORT.md
+SCENE_ENHANCEMENTS.md
+SESSION_SUMMARY.md
+TEST_REPORT.md
+VISUAL_REGRESSION_REPORT.md
+VISUAL_REGRESSION_TESTING.md
+
+# Backup source files
+js/*-original-backup.js
